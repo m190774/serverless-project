@@ -1,4 +1,4 @@
-Cloud & DevOps Terraform Projects Documentation
+# Cloud & DevOps Terraform Projects Documentation
 
 This single README.md separates both projects clearly so each architecture, directory tree, workflow, and operational note has its own dedicated section.
 
@@ -63,9 +63,9 @@ serverless-project/
 │           └── requirements.txt
 └── tests/
     └── infra.tftest.hcl        # Terraform native test suite (*.tftest.hcl)
+```    
 
-
-## 🛠️ Prerequisites & Execution Steps
+## 🛠️ Prerequisites
 
 Verify AWS CLI identity:
 
