@@ -67,42 +67,67 @@ serverless-project/
 
 ## 🛠️ Prerequisites
 
-Verify AWS CLI identity:
+Before running the project against a real AWS account, make sure these tools are available on your machine:
 
-aws sts get-caller-identity
+1. **Terraform CLI**: version `1.7.0` or newer.
+2. **Verify AWS CLI identity**: 
+   ```bash
+   aws configure
+   ```
+3. Verify that you are logged in:
+   ```bash
+   aws sts get-caller-identity
+   ```
 
-Format and validate configuration locally:
+---
 
+### Step 1: Initialize Terraform
+
+Download the providers and register the local modules:
+
+```bash
+terraform init
+```
+
+### Step 2: Format and Validate
+
+Make sure the syntax is correct and the configuration has no errors:
+
+```bash
 terraform fmt -recursive
 terraform validate
+```
 
-Run native tests (tests/):
+### Step 3: Run the Native Automated Tests
 
+Check the network, private subnets, database and output requirements programmatically (AWS is mocked, so no credentials are needed):
+
+```bash
 terraform test
+```
 
-Plan and apply (when allowed by account policies):
+### Step 4: Review the Plan
 
-terraform plan -var="alert_email=your-email@example.com"
-terraform apply -var="alert_email=your-email@example.com"
+Generate a plan that shows the resources that will be created in AWS:
 
-## 🌐 Outputs and Verification (serverless-project)
+```bash
+terraform plan
+```
 
-api_endpoint_url: Base invoke URL for the API Gateway stage (v1).
+### Step 5: Apply and Deploy
 
-frontend_url: CloudFront distribution URL serving the frontend bucket.
+Build the actual resources on your AWS account:
 
-cognito_user_pool_id: ID of the Cognito User Pool.
+```bash
+terraform apply -auto-approve
+```
 
-cognito_client_id: ID of the Cognito web application client.
 
-cloudwatch_dashboard_name: Name of the provisioned CloudWatch dashboard (<project>-<env>-overview).
+## 🧹 Cleanup and Teardown to Avoid Costs
 
-## ⚠️ Environment & Policy Constraints (serverless-project)
+After you finish testing the project, destroy all cloud resources right away to avoid using up your account credit:
 
-SCP Restriction (p-sgzzpomq): In account 715832091281 (arn:aws:iam::715832091281:user/serverless-project), terraform test (command = plan) and terraform plan hit an explicit AccessDeniedException on states:ValidateStateMachineDefinition due to Service Control Policy p-sgzzpomq.
+```bash
+terraform destroy -auto-approve -var="alert_email=placeholder@example.com"
 
-Status: The Terraform configuration and aws_sfn_state_machine resource remain unchanged; terraform fmt -recursive and terraform validate verify syntax and module wiring locally.
-
-## 🧹 Cleanup (serverless-project)
-
-terraform destroy -var="alert_email=your-email@example.com"
+```
