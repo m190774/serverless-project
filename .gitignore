@@ -1,0 +1,23 @@
+# Local Terraform files
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Variable & secret files
+*.tfvars
+!*.tfvars.example
+*.pem
+*.key
+.env
+
+# Lambda build artifacts
+*.zip
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.build/
+*.zip
